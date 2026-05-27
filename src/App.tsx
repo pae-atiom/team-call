@@ -187,10 +187,8 @@ function buildSlackText(state: AppState): string {
     for (const { duty } of current) {
       labels.push(`${duty.name} (${currentLabel})`)
     }
-    if (current.length === 0) {
-      for (const { duty } of next) {
-        labels.push(`Next ${lowercaseFirst(duty.name)} (${nextLabel})`)
-      }
+    for (const { duty } of next) {
+      labels.push(`Next ${lowercaseFirst(duty.name)} (${nextLabel})`)
     }
     const displayName = hasMentionCurrent ? `@${name}` : name
     const suffix = labels.length > 0 ? ` - ${labels.join(', ')}` : ''
